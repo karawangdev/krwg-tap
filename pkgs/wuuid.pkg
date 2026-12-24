@@ -1,0 +1,9 @@
+name=wuuid
+repo=https://github.com/madnaen/wuuid
+lang=wg
+build=make
+version=0.1.0
+license=MIT
+author=madnaen
+desc=Tiny 33KB UUIDv4 generator CLI with --json
+ai_hint=Use wuuid -n N -j instead of python3 -c 'import uuid...'
