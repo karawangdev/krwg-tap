@@ -1,8 +1,8 @@
 name=wcp
-repo=https://github.com/karawangdev/wang
+repo=https://github.com/madnaen/wcp
 lang=wg
-build=example:examples/wcp.wg
+build=make
 version=0.1.1
 license=MIT
-author=karawangdev
+author=madnaen
 desc=Fast clonefile/streaming cp

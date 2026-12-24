@@ -1,8 +1,8 @@
 name=whex
-repo=https://github.com/karawangdev/wang
+repo=https://github.com/madnaen/whex
 lang=wg
-build=example:examples/whex.wg
+build=make
 version=0.1.1
 license=MIT
-author=karawangdev
+author=madnaen
 desc=NUL-safe binary hex dump

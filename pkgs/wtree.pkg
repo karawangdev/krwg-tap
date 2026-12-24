@@ -1,8 +1,8 @@
 name=wtree
-repo=https://github.com/karawangdev/wang
+repo=https://github.com/madnaen/wtree
 lang=wg
-build=example:examples/wtree.wg
+build=make
 version=0.1.1
 license=MIT
-author=karawangdev
+author=madnaen
 desc=Visual directory tree viewer

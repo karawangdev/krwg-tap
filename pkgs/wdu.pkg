@@ -1,8 +1,8 @@
 name=wdu
-repo=https://github.com/karawangdev/wang
+repo=https://github.com/madnaen/wdu
 lang=wg
-build=example:examples/wdu.wg
+build=make
 version=0.1.1
 license=MIT
-author=karawangdev
+author=madnaen
 desc=Disk usage summary by extension

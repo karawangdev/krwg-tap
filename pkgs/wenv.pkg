@@ -1,8 +1,8 @@
 name=wenv
-repo=https://github.com/karawangdev/wang
+repo=https://github.com/madnaen/wenv
 lang=wg
-build=example:examples/wenv.wg
+build=make
 version=0.1.1
 license=MIT
-author=karawangdev
+author=madnaen
 desc=.env vs .env.example CI linter

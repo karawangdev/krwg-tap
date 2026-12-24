@@ -1,8 +1,8 @@
 name=wcat
-repo=https://github.com/karawangdev/wang
+repo=https://github.com/madnaen/wcat
 lang=wg
-build=example:examples/wcat.wg
+build=make
 version=0.1.1
 license=MIT
-author=karawangdev
+author=madnaen
 desc=Streaming binary-safe cat

@@ -1,8 +1,8 @@
 name=wwhich
-repo=https://github.com/karawangdev/wang
+repo=https://github.com/madnaen/wwhich
 lang=wg
-build=example:examples/wwhich.wg
+build=make
 version=0.1.1
 license=MIT
-author=karawangdev
+author=madnaen
 desc=Fast PATH executable lookup
