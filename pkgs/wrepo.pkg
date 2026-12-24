@@ -1,0 +1,9 @@
+name=wrepo
+repo=https://github.com/madnaen/wrepo
+lang=wg
+build=make
+version=0.1.0
+license=MIT
+author=madnaen
+desc=Tiny 34KB repository summary & git status CLI with --json
+ai_hint=Use wrepo -j [dir] for instant repo file counts, extensions, and git dirty count

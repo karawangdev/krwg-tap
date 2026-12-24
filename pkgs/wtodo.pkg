@@ -1,0 +1,9 @@
+name=wtodo
+repo=https://github.com/madnaen/wtodo
+lang=wg
+build=make
+version=0.1.0
+license=MIT
+author=madnaen
+desc=Tiny 34KB TODO/FIXME/HACK/XXX scanner CLI with --json
+ai_hint=Use wtodo -j [dir] instead of Python scripts to audit TODO markers
