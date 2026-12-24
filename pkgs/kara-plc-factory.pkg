@@ -1,0 +1,9 @@
+name=kara-plc-factory
+repo=https://github.com/karawangdev/kara
+lang=kr
+build=auto
+version=1.1.1
+license=MIT
+author=karawangdev
+desc=Industrial PLC factory rule template compiling to IEC 61131-3 Structured Text
+ai_hint=Use kw init --iot plc-factory or kw emit-st examples/plc_factory.kr

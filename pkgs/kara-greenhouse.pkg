@@ -1,0 +1,9 @@
+name=kara-greenhouse
+repo=https://github.com/karawangdev/kara
+lang=kr
+build=auto
+version=1.1.1
+license=MIT
+author=karawangdev
+desc=Compound greenhouse ventilation & humidity rule template (DHT22/BME280)
+ai_hint=Use kw init --iot greenhouse or kw emit-ino examples/greenhouse_compound.kr
