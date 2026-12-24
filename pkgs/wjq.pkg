@@ -1,0 +1,8 @@
+name=wjq
+repo=https://github.com/karawangdev/wang
+lang=wg
+build=example:examples/wjq.wg
+version=0.1.1
+license=MIT
+author=karawangdev
+desc=Tiny JSON query CLI

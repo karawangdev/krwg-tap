@@ -1,0 +1,8 @@
+name=wgrep
+repo=https://github.com/karawangdev/wang
+lang=wg
+build=example:examples/wgrep.wg
+version=0.1.1
+license=MIT
+author=karawangdev
+desc=Blazing-fast NEON + mmap grep CLI (34KB)

@@ -1,0 +1,8 @@
+name=wuniq
+repo=https://github.com/karawangdev/wang
+lang=wg
+build=example:examples/wuniq.wg
+version=0.1.1
+license=MIT
+author=karawangdev
+desc=Order-preserving duplicate line filter

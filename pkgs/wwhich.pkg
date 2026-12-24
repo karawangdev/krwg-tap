@@ -1,0 +1,8 @@
+name=wwhich
+repo=https://github.com/karawangdev/wang
+lang=wg
+build=example:examples/wwhich.wg
+version=0.1.1
+license=MIT
+author=karawangdev
+desc=Fast PATH executable lookup

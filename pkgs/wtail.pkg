@@ -1,0 +1,8 @@
+name=wtail
+repo=https://github.com/karawangdev/wang
+lang=wg
+build=example:examples/wtail.wg
+version=0.1.1
+license=MIT
+author=karawangdev
+desc=Backwards-seeking tail

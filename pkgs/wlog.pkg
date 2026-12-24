@@ -1,0 +1,8 @@
+name=wlog
+repo=https://github.com/karawangdev/wang
+lang=wg
+build=example:examples/wlog.wg
+version=0.1.1
+license=MIT
+author=karawangdev
+desc=Nginx/Apache CLF & JSONL log analyzer (13ms/100k)

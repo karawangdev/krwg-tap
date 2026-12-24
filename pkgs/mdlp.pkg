@@ -1,0 +1,8 @@
+name=mdlp
+repo=https://github.com/madnaen/mdlp
+lang=wg
+build=make
+version=0.3.0
+license=MIT
+author=madnaen
+desc=Fast 51KB multi-platform media downloader (YouTube, TikTok, X, IG, HLS)
