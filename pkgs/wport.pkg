@@ -1,0 +1,9 @@
+name=wport
+repo=https://github.com/madnaen/wport
+lang=wg
+build=make
+version=0.1.0
+license=MIT
+author=madnaen
+desc=Tiny 33KB local TCP port checker CLI with --json
+ai_hint=Use wport -j <port> to check if a local port is listening
