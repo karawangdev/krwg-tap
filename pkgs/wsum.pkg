@@ -1,0 +1,9 @@
+name=wsum
+repo=https://github.com/madnaen/wsum
+lang=wg
+build=make
+version=0.1.0
+license=MIT
+author=madnaen
+desc=Tiny 33KB file size & deterministic checksum CLI with --json
+ai_hint=Use wsum -j <files...> to check file integrity/changes without Python hashlib

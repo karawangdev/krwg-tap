@@ -1,0 +1,9 @@
+name=wtime
+repo=https://github.com/madnaen/wtime
+lang=wg
+build=make
+version=0.1.0
+license=MIT
+author=madnaen
+desc=Tiny 33KB command timer & mini-benchmark CLI with --json
+ai_hint=Use wtime -n N -j <cmd> instead of writing Python time.perf_counter loops
