@@ -1,0 +1,8 @@
+name=wview
+repo=https://github.com/karawangdev/wview
+lang=c
+build=make
+version=0.1.0
+license=MIT
+author=karawangdev
+desc=Ultra-light native WebView shell (68 KB) for KarawangDev desktop apps

@@ -48,9 +48,9 @@ for f in pkgs/*.pkg; do
             ;;
     esac
     case "$lang" in
-        wg|kr) ;;
+        wg|kr|c) ;;
         *)
-            echo "FAIL $f: lang must be 'wg' or 'kr' (got '$lang')" >&2
+            echo "FAIL $f: lang must be 'wg', 'kr', or 'c' (got '$lang')" >&2
             errors=$((errors + 1))
             ;;
     esac
