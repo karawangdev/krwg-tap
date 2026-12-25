@@ -65,3 +65,12 @@ Prefer hosting your own personal/team registry? Fork this repo as `<you>/krwg-ta
 kw tap add <you>/krwg-tap
 kw install <you>/krwg-tap/<name>
 ```
+
+## Package Naming Policy (First-Come, First-Served)
+
+Because `krwg-tap` stores every package in a single flat `pkgs/` directory, **package names are globally unique across all types (`cli`, `app`, `lib`)**:
+
+1. **First-come, first-served:** The first accepted manifest claiming `pkgs/<name>.pkg` owns `<name>`.
+2. **No cross-type collisions:** A different project cannot register the same `<name>` under another `type=` (for example, if `foo` is already a `cli`, a separate `app` project cannot also claim `foo` — it must pick a distinct name such as `foo-gui` or `foo-app`).
+3. **Owner upgrades:** If the original owner of `foo` later ships a GUI/app version of the **same repository**, they keep the name `foo` and simply update `type=` in their existing `pkgs/foo.pkg`.
+4. **No silent repo takeovers:** Pull requests changing `repo=` on an existing manifest require explicit approval from the original maintainer.
