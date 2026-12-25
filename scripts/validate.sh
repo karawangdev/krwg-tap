@@ -24,7 +24,7 @@ for f in pkgs/*.pkg; do
             lang=*)  lang="${line#lang=}" ;;
             build=*) build="${line#build=}" ;;
             desc=*)  desc="${line#desc=}" ;;
-            version=*|license=*|author=*|homepage=*|ai_hint=*) ;;
+            version=*|license=*|author=*|homepage=*|ai_hint=*|type=*) ;;
             *)
                 echo "FAIL $f: unknown key in line: $line" >&2
                 errors=$((errors + 1))

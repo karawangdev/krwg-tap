@@ -1,0 +1,9 @@
+name=wterm
+repo=https://github.com/madnaen/wterm
+lang=wg
+type=app
+build=make
+version=0.1.0
+license=MIT
+author=madnaen
+desc=Ultra-light native GPU terminal emulator (53 KB, SDL2 + CoreText emoji)

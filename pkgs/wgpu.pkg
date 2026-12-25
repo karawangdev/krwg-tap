@@ -1,6 +1,7 @@
 name=wgpu
 repo=https://github.com/karawangdev/wgpu
 lang=wg
+type=lib
 build=make
 version=0.1.0
 license=MIT
