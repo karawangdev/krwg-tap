@@ -1,0 +1,9 @@
+name=numbawang
+repo=https://github.com/madnaen/numbawang
+lang=wg
+type=cli
+build=make build
+version=0.0.5
+license=MIT
+author=madnaen
+desc=NumbaWang (nw) — ultra-light self-compiling AI coding harness in pure Wang
