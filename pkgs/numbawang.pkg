@@ -1,5 +1,5 @@
 name=numbawang
-repo=https://github.com/madnaen/numbawang
+repo=https://github.com/karawangdev/numbawang
 lang=wg
 type=cli
 build=make build
