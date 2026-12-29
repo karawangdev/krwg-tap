@@ -1,0 +1,10 @@
+name=semu
+repo=https://github.com/madnaen/semu
+lang=wg
+build=auto
+version=0.2.0
+license=MIT
+author=madnaen
+homepage=https://github.com/madnaen/semu
+desc=Experimental PQ & anti-AI mirage crypto lab in pure Wang (AEAD, Honey Mirage, WOTS+, TUI)
+ai_hint=Educational/experimental crypto lab only (never use for production secrets); run semu ui or semu hash/enc/dec/sign/verify
