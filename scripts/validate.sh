@@ -15,15 +15,19 @@ for f in pkgs/*.pkg; do
     lang=""
     build=""
     desc=""
+    kind=""
+    category=""
 
     while IFS= read -r line || [ -n "$line" ]; do
         case "$line" in
             ""|\#*) continue ;;
-            name=*)  name="${line#name=}" ;;
-            repo=*)  repo="${line#repo=}" ;;
-            lang=*)  lang="${line#lang=}" ;;
-            build=*) build="${line#build=}" ;;
-            desc=*)  desc="${line#desc=}" ;;
+            name=*)     name="${line#name=}" ;;
+            repo=*)     repo="${line#repo=}" ;;
+            lang=*)     lang="${line#lang=}" ;;
+            build=*)    build="${line#build=}" ;;
+            desc=*)     desc="${line#desc=}" ;;
+            kind=*)     kind="${line#kind=}" ;;
+            category=*) category="${line#category=}" ;;
             version=*|license=*|author=*|homepage=*|ai_hint=*|type=*) ;;
             *)
                 echo "FAIL $f: unknown key in line: $line" >&2
@@ -60,6 +64,24 @@ for f in pkgs/*.pkg; do
             errors=$((errors + 1))
             ;;
     esac
+    if [ -n "$kind" ]; then
+        case "$kind" in
+            tool|app|lib) ;;
+            *)
+                echo "FAIL $f: kind must be 'tool', 'app', or 'lib' (got '$kind')" >&2
+                errors=$((errors + 1))
+                ;;
+        esac
+    fi
+    if [ -n "$category" ]; then
+        case "$category" in
+            cli|media|net|gui|iot|dev|sec|text) ;;
+            *)
+                echo "FAIL $f: invalid category '$category' (allowed: cli, media, net, gui, iot, dev, sec, text)" >&2
+                errors=$((errors + 1))
+                ;;
+        esac
+    fi
 done
 
 if [ "$errors" -gt 0 ]; then

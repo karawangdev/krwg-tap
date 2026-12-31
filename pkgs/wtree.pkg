@@ -1,6 +1,8 @@
 name=wtree
 repo=https://github.com/madnaen/wtree
 lang=wg
+kind=tool
+category=cli
 build=make
 version=0.1.1
 license=MIT

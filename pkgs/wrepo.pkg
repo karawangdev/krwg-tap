@@ -1,6 +1,8 @@
 name=wrepo
 repo=https://github.com/madnaen/wrepo
 lang=wg
+kind=tool
+category=dev
 build=make
 version=0.1.0
 license=MIT

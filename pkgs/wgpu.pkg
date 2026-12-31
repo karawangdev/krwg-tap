@@ -1,6 +1,8 @@
 name=wgpu
 repo=https://github.com/karawangdev/wgpu
 lang=wg
+kind=lib
+category=gui
 type=lib
 build=make
 version=0.1.0

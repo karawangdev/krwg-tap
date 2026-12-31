@@ -1,6 +1,8 @@
 name=wtask
 repo=https://github.com/madnaen/wtask
 lang=wg
+kind=tool
+category=dev
 build=make
 version=0.1.1
 license=MIT

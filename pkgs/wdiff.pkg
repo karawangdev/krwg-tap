@@ -1,6 +1,8 @@
 name=wdiff
 repo=https://github.com/madnaen/wdiff
 lang=wg
+kind=tool
+category=text
 build=make
 version=0.1.1
 license=MIT

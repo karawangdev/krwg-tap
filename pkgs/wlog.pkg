@@ -1,6 +1,8 @@
 name=wlog
 repo=https://github.com/madnaen/wlog
 lang=wg
+kind=tool
+category=text
 build=make
 version=0.1.1
 license=MIT

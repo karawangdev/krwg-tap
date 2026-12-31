@@ -16,8 +16,14 @@ This document defines the shared contract for **Wang (`.wg`)** and **Kara (`.kr`
 
 ## 3. Package Manifest (`pkgs/<name>.pkg`)
 Required keys: `name`, `repo` (`https://`), `lang` (`wg` | `kr`), `build` (`make` | `auto` | `example:...`), `desc`.  
-Optional keys: `version`, `license`, `author`, `homepage`, `ai_hint` (one line describing when an AI agent should choose this tool).
+Optional keys: `version`, `license`, `author`, `homepage`, `ai_hint` (one line describing when an AI agent should choose this tool), `kind` (`tool` | `app` | `lib`), `category` (`cli` | `media` | `net` | `gui` | `iot` | `dev` | `sec` | `text`).
 
-## 4. Verification
+## 4. Ecosystem Terminology
+- **`std`**: Built-in standard library shipped with the language (e.g. `std/json.wg`, `std/regex.wg`).
+- **`Silo`**: External library/package registry for project dependencies (`wang.toml` + `wang.lock` via `wang_pkg`).
+- **`tool`** / **`app`**: Compiled CLI utilities (`tool`) and GUI/server/IoT applications (`app`) installed via `kw install` from `krwg-tap`.
+- **`lib`**: Reusable native runtime/library package (e.g. `wgpu`, `wview`).
+
+## 5. Verification
 - Provide a reproducible offline smoke test (`make test`).
 - Run `sh scripts/validate.sh` before opening a Pull Request.

@@ -1,6 +1,8 @@
 name=wsum
 repo=https://github.com/madnaen/wsum
 lang=wg
+kind=tool
+category=cli
 build=make
 version=0.1.0
 license=MIT

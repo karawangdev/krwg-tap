@@ -1,6 +1,8 @@
 name=wenv
 repo=https://github.com/madnaen/wenv
 lang=wg
+kind=tool
+category=dev
 build=make
 version=0.1.1
 license=MIT

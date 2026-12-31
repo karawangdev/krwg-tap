@@ -1,6 +1,8 @@
 name=wuuid
 repo=https://github.com/madnaen/wuuid
 lang=wg
+kind=tool
+category=cli
 build=make
 version=0.1.0
 license=MIT

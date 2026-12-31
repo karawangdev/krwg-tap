@@ -1,6 +1,8 @@
 name=wb64
 repo=https://github.com/madnaen/wb64
 lang=wg
+kind=tool
+category=cli
 build=make
 version=0.1.0
 license=MIT

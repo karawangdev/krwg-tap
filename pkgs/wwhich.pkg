@@ -1,6 +1,8 @@
 name=wwhich
 repo=https://github.com/madnaen/wwhich
 lang=wg
+kind=tool
+category=dev
 build=make
 version=0.1.1
 license=MIT

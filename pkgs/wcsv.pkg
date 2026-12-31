@@ -1,6 +1,8 @@
 name=wcsv
 repo=https://github.com/madnaen/wcsv
 lang=wg
+kind=tool
+category=text
 build=make
 version=0.1.1
 license=MIT

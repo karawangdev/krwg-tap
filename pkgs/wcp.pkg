@@ -1,6 +1,8 @@
 name=wcp
 repo=https://github.com/madnaen/wcp
 lang=wg
+kind=tool
+category=cli
 build=make
 version=0.1.1
 license=MIT

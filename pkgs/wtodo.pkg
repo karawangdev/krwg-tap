@@ -1,6 +1,8 @@
 name=wtodo
 repo=https://github.com/madnaen/wtodo
 lang=wg
+kind=tool
+category=dev
 build=make
 version=0.1.0
 license=MIT

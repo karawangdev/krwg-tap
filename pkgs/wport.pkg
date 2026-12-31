@@ -1,6 +1,8 @@
 name=wport
 repo=https://github.com/madnaen/wport
 lang=wg
+kind=tool
+category=net
 build=make
 version=0.1.0
 license=MIT

@@ -1,6 +1,8 @@
 name=wdu
 repo=https://github.com/madnaen/wdu
 lang=wg
+kind=tool
+category=cli
 build=make
 version=0.1.1
 license=MIT

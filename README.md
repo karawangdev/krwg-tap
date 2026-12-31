@@ -30,12 +30,24 @@ kw tap remove <owner>/<repo>             # remove tap
 
 Once merged, anyone can install your tool with `kw install <name>`.
 
+## Ecosystem Terminology
+
+| Term | Meaning | Example |
+| :--- | :--- | :--- |
+| **`std`** | Built-in standard library shipped with the language | `std/json.wg`, `std/jwt.wg` |
+| **`Silo`** | External library registry for project dependencies (`wang.toml` + `wang.lock`) | `wang_pkg add ...` |
+| **`tool`** | Ready-to-run CLI utility installed into `~/.local/bin` via `kw install` | `mdlp`, `wgrep`, `wjq` |
+| **`app`** | GUI, server, security lab, or IoT application | `wterm`, `semu`, `kara-irigasi` |
+| **`lib`** | Native runtime or reusable library package | `wgpu`, `wview` |
+
 ## Manifest Format
 
 ```ini
 name=mdlp
 repo=https://github.com/madnaen/mdlp
 lang=wg
+kind=tool
+category=media
 build=make
 version=0.3.0
 license=MIT

@@ -1,6 +1,8 @@
 name=semu
 repo=https://github.com/madnaen/semu
 lang=wg
+kind=app
+category=sec
 build=auto
 version=0.3.1
 license=MIT
