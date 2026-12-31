@@ -6,6 +6,6 @@ category=gui
 type=lib
 build=make
 version=0.1.0
-license=MIT
+license=AGPL-3.0
 author=karawangdev
 desc=Ultra-light native WebView shell (68 KB) for KarawangDev desktop apps

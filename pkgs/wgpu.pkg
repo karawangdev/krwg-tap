@@ -6,6 +6,6 @@ category=gui
 type=lib
 build=make
 version=0.1.0
-license=MIT
+license=AGPL-3.0
 author=karawangdev
 desc=Ultra-light native GPU UI runtime (34 KB, SDL2) for Wang
