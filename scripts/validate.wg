@@ -1,0 +1,153 @@
+// scripts/validate.wg — Pure-Wang validator for krwg-tap pkgs/*.pkg manifests.
+// Matches every rule in scripts/validate.sh with zero external dependencies.
+//
+// Usage:
+//   validate [pkgs_dir] [--json]
+
+fn _vt_is_name_char(c: i64) -> bool {
+    if c >= 97 && c <= 122 { return true } // a-z
+    if c >= 65 && c <= 90 { return true }  // A-Z
+    if c >= 48 && c <= 57 { return true }  // 0-9
+    return c == 95 || c == 45              // _ -
+}
+
+fn _vt_valid_name(name: str) -> bool {
+    let n = str_len(name)
+    if n == 0 { return false }
+    var i: i64 = 0
+    while i < n {
+        if !_vt_is_name_char(str_byte(name, i)) { return false }
+        i = i + 1
+    }
+    return true
+}
+
+fn _vt_known_optional_key(k: str) -> bool {
+    return k == "version" || k == "license" || k == "author" || k == "homepage" || k == "ai_hint" || k == "type"
+}
+
+fn _vt_valid_category(cat: str) -> bool {
+    return cat == "cli" || cat == "media" || cat == "net" || cat == "gui" || cat == "iot" || cat == "dev" || cat == "sec" || cat == "text"
+}
+
+fn _vt_check_file(fp: str, as_json: bool) -> i64 {
+    let bn = path_base(fp)
+    let base = str_sub(bn, 0, str_len(bn) - 4)
+    let src = fs_read(fp)
+    let lines = str_split(src, "\n")
+    var name = ""
+    var repo = ""
+    var lang = ""
+    var build = ""
+    var desc = ""
+    var kind = ""
+    var category = ""
+    var errs: [str] = []
+
+    var i: i64 = 0
+    while i < len(lines) {
+        var line = lines[i]
+        let n = str_len(line)
+        if n > 0 && str_byte(line, n - 1) == 13 {
+            line = str_sub(line, 0, n - 1)
+        }
+        if str_len(line) == 0 || str_starts_with(line, "#") {
+            i = i + 1
+            continue
+        }
+        let eq = str_index_of(line, "=")
+        if eq <= 0 {
+            push(errs, "unknown key in line: " + line)
+            i = i + 1
+            continue
+        }
+        let k = str_sub(line, 0, eq)
+        let v = str_sub(line, eq + 1, str_len(line))
+        if k == "name" { name = v }
+        else if k == "repo" { repo = v }
+        else if k == "lang" { lang = v }
+        else if k == "build" { build = v }
+        else if k == "desc" { desc = v }
+        else if k == "kind" { kind = v }
+        else if k == "category" { category = v }
+        else if _vt_known_optional_key(k) {
+            let _ok = true
+        } else {
+            push(errs, "unknown key in line: " + line)
+        }
+        i = i + 1
+    }
+
+    if str_len(name) == 0 || str_len(repo) == 0 || str_len(lang) == 0 || str_len(build) == 0 || str_len(desc) == 0 {
+        push(errs, "missing required field (name, repo, lang, build, desc)")
+    }
+    if name != base {
+        push(errs, "name='" + name + "' must match filename '" + base + "'")
+    }
+    if !str_starts_with(repo, "https://") {
+        push(errs, "repo must start with https://")
+    }
+    if lang != "wg" && lang != "kr" && lang != "c" {
+        push(errs, "lang must be 'wg', 'kr', or 'c' (got '" + lang + "')")
+    }
+    if !_vt_valid_name(name) {
+        push(errs, "invalid characters in name '" + name + "'")
+    }
+    if str_len(kind) > 0 && kind != "tool" && kind != "app" && kind != "lib" {
+        push(errs, "kind must be 'tool', 'app', or 'lib' (got '" + kind + "')")
+    }
+    if str_len(category) > 0 && !_vt_valid_category(category) {
+        push(errs, "invalid category '" + category + "' (allowed: cli, media, net, gui, iot, dev, sec, text)")
+    }
+
+    if as_json {
+        var je: [str] = []
+        var ei: i64 = 0
+        while ei < len(errs) {
+            push(je, json_quote(errs[ei]))
+            ei = ei + 1
+        }
+        var ok_s = "false"
+        if len(errs) == 0 { ok_s = "true" }
+        print("{\"file\":" + json_quote(fp) + ",\"ok\":" + ok_s + ",\"errors\":[" + str_join(je, ",") + "]}")
+    } else if len(errs) > 0 {
+        var ei: i64 = 0
+        while ei < len(errs) {
+            eprint("FAIL " + fp + ": " + errs[ei])
+            ei = ei + 1
+        }
+    }
+    return len(errs)
+}
+
+fn main() -> i64 {
+    let as_json = arg_has("--json")
+    let pos = args_pos()
+    var dir = "pkgs"
+    if len(pos) >= 1 { dir = pos[0] }
+    if !fs_exists(dir) {
+        eprint("FAIL: directory not found: " + dir)
+        return 1
+    }
+    let all = sort_str(fs_find_files(dir))
+    var count: i64 = 0
+    var errors: i64 = 0
+    var i: i64 = 0
+    while i < len(all) {
+        if str_ends_with(all[i], ".pkg") {
+            count = count + 1
+            errors = errors + _vt_check_file(all[i], as_json)
+        }
+        i = i + 1
+    }
+    if errors > 0 {
+        if !as_json {
+            eprint("Validation failed with " + i64_to_str(errors) + " error(s).")
+        }
+        return 1
+    }
+    if !as_json {
+        print("OK: validated " + i64_to_str(count) + " package manifest(s) with 0 errors.")
+    }
+    return 0
+}
