@@ -1,0 +1,11 @@
+name=wgx
+repo=https://github.com/karawangdev/wgx
+lang=wg
+kind=tool
+category=dev
+build=make
+version=0.1.0
+license=MIT
+author=karawangdev
+ai_hint=Compile TSX-style .wgx UI templates into pure Wang (.wg) code
+desc=WangScript (.wgx -> .wg) TSX-style Web UI DSL transpiler
